@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FACEIT ба CS2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#18212b; --slate2:#222e3b; --sand:#e3d3ac; --sand2:#b9a97f;
+  --orange:#ff5500; --ink:#f3ecda;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--slate);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;line-height:1.65;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Unbounded","Arial Black",sans-serif;line-height:1.15}
+
+header{position:sticky;top:0;background:rgba(24,33,43,.95);border-bottom:1px solid #2d3b4a;z-index:5}
+header .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Unbounded",sans-serif;font-weight:800;text-decoration:none}
+.logo b{color:var(--orange)}
+nav{display:flex;gap:20px;font-size:15px}
+nav a{text-decoration:none;color:var(--sand)}
+nav a:hover{color:#fff}
+
+.hero{padding:88px 0 72px;border-bottom:1px solid #2d3b4a}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;max-width:14em}
+.hero p{max-width:34em;margin-top:24px;color:var(--sand)}
+.btn{display:inline-block;margin-top:32px;background:var(--orange);color:#fff;padding:14px 26px;text-decoration:none;font-weight:600;border-radius:4px}
+.btn:hover{background:#ff6d26}
+
+section{padding:72px 0;border-bottom:1px solid #2d3b4a}
+h2{font-size:clamp(24px,3.5vw,36px);font-weight:500;margin-bottom:16px}
+.lead{max-width:36em;color:var(--sand);margin-bottom:36px}
+
+/* Level ladder */
+.ladder{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.ladder button{font:inherit;font-family:"Unbounded",sans-serif;font-weight:500;background:var(--slate2);color:var(--ink);border:2px solid transparent;padding:18px 0;cursor:pointer;border-radius:4px}
+.ladder button:hover{border-color:var(--sand2)}
+.ladder button[aria-pressed="true"]{background:var(--orange);color:#fff}
+.lvl-out{margin-top:24px;background:var(--slate2);padding:28px;border-radius:4px;display:grid;gap:12px}
+.lvl-out h3{font-size:22px}
+.bar{height:10px;background:#101820;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:10%;background:var(--orange);transition:width .3s}
+.note{font-size:14px;color:var(--sand2);margin-top:14px}
+
+/* Compare */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.col{background:var(--slate2);padding:28px;border-radius:4px}
+.col h3{font-size:19px;margin-bottom:12px}
+.col ul{padding-left:20px;color:var(--sand)}
+.col li{margin-bottom:6px}
+
+/* Maps */
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.map{background:var(--sand);color:#2b2414;padding:22px 18px;border-radius:4px}
+.map b{font-family:"Unbounded",sans-serif;font-weight:500;display:block;font-size:18px}
+.map span{font-size:14px}
+
+/* Tips */
+.tips{display:grid;gap:18px;max-width:42em}
+.tips p{border-left:4px solid var(--orange);padding-left:18px}
+.tips strong{color:#fff}
+
+footer{padding:40px 0;color:var(--sand2);font-size:14px}
+
+@media(max-width:700px){
+  .ladder{grid-template-columns:repeat(5,1fr)}
+  .cols{grid-template-columns:1fr}
+  nav{display:none}
+  body{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">CS2<b>/</b>FACEIT</a>
+    <nav>
+      <a href="#levels">Түвшин</a>
+      <a href="#compare">Premier-тэй харьцуулах</a>
+      <a href="#maps">Газрын зураг</a>
+      <a href="#tips">Зөвлөгөө</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>CS2-ыг FACEIT дээр тоглоё</h1>
+      <p>Counter-Strike 2 бол 5v5 тактикийн шүүгч буудлагын тоглоом. FACEIT бол тоглогчдыг ур чадвараар нь тааруулж, өөрийн Elo зэрэглэлтэй тэмцээний платформ юм.</p>
+      <a class="btn" href="#levels">Түвшнээ сонгох</a>
+    </div>
+  </div>
+
+  <section id="levels">
+    <div class="wrap">
+      <h2>FACEIT-ийн 10 түвшин</h2>
+      <p class="lead">Тоглолт хожвол Elo нэмэгдэж, хожигдвол буурна. Elo-гийн хэмжээ таны түвшинг тодорхойлно. Түвшин дээр дарж хараарай.</p>
+      <div class="ladder" id="ladder"></div>
+      <div class="lvl-out" aria-live="polite">
+        <h3 id="lvlTitle"></h3>
+        <div class="bar"><i id="lvlBar"></i></div>
+        <p id="lvlText"></p>
+      </div>
+      <p class="note">Elo-гийн хязгаарыг FACEIT цаг хугацаанд өөрчилж болдог тул албан ёсны хуудсаас шалгаарай.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>FACEIT ба Premier</h2>
+      <p class="lead">CS2 дотор өөрийнх нь Premier горим бий. Хоёулаа ур чадварын зэрэглэлтэй ч ялгаатай.</p>
+      <div class="cols">
+        <div class="col">
+          <h3>FACEIT</h3>
+          <ul>
+            <li>Тоглоомоос тусдаа платформ, өөрийн Elo систем</li>
+            <li>Anti-cheat-ийг тусад нь суулгаж ажиллуулна</li>
+            <li>Хэсгүүд (hub), тэмцээн, багийн лигүүд олон</li>
+            <li>Түвшин 1-10</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Premier</h3>
+          <ul>
+            <li>CS2-ын өөрийн горим, тоглоомоос шууд орно</li>
+            <li>Ур чадварыг CS Rating оноогоор хэмжинэ</li>
+            <li>Улирал тутам зэрэглэл шинэчлэгдэнэ</li>
+            <li>Нэмэлт програм суулгах шаардлагагүй</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="maps">
+    <div class="wrap">
+      <h2>Газрын зураг</h2>
+      <p class="lead">Эхлэгчид эхлээд цөөн хэдэн зураг сайн сурбал үр дүн хурдан гарна.</p>
+      <div class="maps">
+        <div class="map"><b>Mirage</b><span>Дунд хэсэг чухал, суурь заавар сурахад тохиромжтой</span></div>
+        <div class="map"><b>Dust2</b><span>Энгийн бүтэцтэй, эртний сонгодог зураг</span></div>
+        <div class="map"><b>Inferno</b><span>Нарийн гудамжтай, гранат их хэрэглэнэ</span></div>
+        <div class="map"><b>Nuke</b><span>Хоёр давхарт, дуу чимээгээр мэдээлэл авна</span></div>
+        <div class="map"><b>Ancient</b><span>Задгай, багийн зохицуулалт чухал</span></div>
+        <div class="map"><b>Anubis</b><span>Өргөн замтай, хурдтай тоглолт</span></div>
+      </div>
+      <p class="note">Тэмцээний зургийн жагсаалт (map pool) шинэчлэгдэж байдаг.</p>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <h2>Эхлэгчид зориулсан зөвлөгөө</h2>
+      <div class="tips">
+        <p><strong>Бичил зураг (crosshair).</strong> Толгойн түвшинд байлга, буудахаасаа өмнө тэнд чиглүүл.</p>
+        <p><strong>Дуу чимээ.</strong> Чихэвч зүүж, нүдээр харахаасаа өмнө хөл чимээгээр өрсөлдөгчөө мэд.</p>
+        <p><strong>Эдийн засаг.</strong> Баг хамт худалдаж авна. Ганцаараа бүрэн тоног төхөөрөмж авч хоцрох хэрэггүй.</p>
+        <p><strong>Харилцаа.</strong> Богино, тодорхой мэдээлэл хэл: хаана, хэд, ямар зэвсэгтэй.</p>
+        <p><strong>Дадлага.</strong> Тоглолтын өмнө aim map дээр 10-15 минут халаа.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Энэ нь суралцах зориулалттай хуудас. FACEIT ба Counter-Strike нь тус тусын эзэмшигчдийн нэр юм.</div>
+</footer>
+
+<script>
+const levels = [
+  {n:1, elo:"100-500",  t:"Эхлэгч. Тоглоомын үндсэн механикийг сурч байгаа үе."},
+  {n:2, elo:"501-750",  t:"Зураг, гранат, мөнгөний тухай үндсэн ойлголттой болсон."},
+  {n:3, elo:"751-900",  t:"Тогтвортой онилгоотой, багаар тоглож эхэлсэн."},
+  {n:4, elo:"901-1050", t:"Байрлал сонгох, дуу чимээгээр мэдээлэл авах чадвар нэмэгдсэн."},
+  {n:5, elo:"1051-1200",t:"Дундаж түвшин. Дүрмээ мэддэг, алдаагаа багасгах шатанд."},
+  {n:6, elo:"1201-1350",t:"Багийн стратеги, ролийн хуваарилалт мэдэгдэж эхэлнэ."},
+  {n:7, elo:"1351-1530",t:"Гранат, цаг хугацааны ойлголт сайн. Өрсөлдөөн ширүүн."},
+  {n:8, elo:"1531-1750",t:"Дээд түвшний тоглогч. Тогтвортой, алдаа бага."},
+  {n:9, elo:"1751-2000",t:"Маш өндөр түвшин. Тэмцээний баг руу ойр."},
+  {n:10,elo:"2001+",    t:"Хамгийн дээд түвшин. Дэлхийн шилдэг тоглогчдын нэг хэсэг."}
+];
+const ladder = document.getElementById("ladder");
+const title = document.getElementById("lvlTitle");
+const text = document.getElementById("lvlText");
+const bar = document.getElementById("lvlBar");
+
+function show(n){
+  const l = levels[n-1];
+  title.textContent = "Түвшин " + l.n + " · Elo " + l.elo;
+  text.textContent = l.t;
+  bar.style.width = (l.n * 10) + "%";
+  ladder.querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.n == n));
+}
+levels.forEach(l => {
+  const b = document.createElement("button");
+  b.textContent = l.n;
+  b.dataset.n = l.n;
+  b.setAttribute("aria-label", "Түвшин " + l.n);
+  b.addEventListener("click", () => show(l.n));
+  ladder.appendChild(b);
+});
+show(5);
+</script>
+</body>
+</html>
